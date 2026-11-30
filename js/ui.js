@@ -1,0 +1,82 @@
+import { charger_plantes } from "./data.js";
+
+// Réccupérer toutes les plantes
+const plantes=await charger_plantes();
+// Affichage des plantes 
+export const liste_plantes=document.querySelector("#liste-plantes");
+
+export async function affiches_plantes(plantes){
+    liste_plantes.innerHTML="Chargement";
+    try{
+        liste_plantes.innerHTML="";
+        if(plantes.length===0){
+            liste_plantes.innerHTML = `
+                <p class="col-span-full text-center text-gray-500 py-8">
+                    Aucune plante à afficher.
+                </p>
+            `;
+            return;
+        }
+        return plantes.map((plante)=>{
+        liste_plantes.innerHTML+=`<article>
+        <div class="relative">
+        <img src=${plante.image} alt=${plante.name} class="w-full h-48 object-cover"/>
+        <span class="absolute top-3 left-3 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">${plante.category}</span>
+        </div>
+        <div class="p-5">
+        <h3 class="text-sm italic text-gray-500 mt-1">${plante.name}</h3>
+        <p class="text-sm italic text-gray-500 mt-1">${plante.scientificName}</p>
+        <div class="grid grid-cols-2 gap-3 mt-5">
+            <div class="bg-gray-50 rounded-lg p-3">
+                <p class="text-xs text-gray-500">Exposition</p>
+                <p class="font-bold text-green-700">${plante.price} DH</p>
+            </div>
+        </div>
+        <div class="flex gap-3 mt-5">
+            <button data-id="${plante.id}" class=" btn-modifier flex-1 bg-blue-50 text-blue-600 py-2 rounded-lg hover:bg-blue-100 transition">Modifier</boutton>
+            <button data-id="${plante.id}" class=" btn-supprimer flex-1 bg-red-50 text-red-600 py-2 rounded-lg hover:bg-red-100 transition">Supprimer</boutton>
+        </div>
+        </div>
+        </article>
+        `
+    })
+    }catch(e){
+        liste_plantes.innerHTML = `
+        <div class="col-span-full rounded-xl border border-red-200 bg-red-50 p-6 text-center">
+            <p class="text-red-700 font-semibold">
+                Une erreur est survenue !
+            </p>
+            <p class="text-sm text-red-600 mt-2">
+                Impossible d'afficher les plantes. Vérifiez votre connexion ou réessayez.
+            </p>
+        </div>
+    `;
+    }
+};
+
+
+// Initialiser la page 
+export async function initialiser(){
+    liste_plantes.innerHTML = `
+        <p class="col-span-full text-center text-green-700 py-10">
+            <span class="block text-3xl mb-2">🌿</span>
+            Chargement des plantes en cours...
+        </p>
+    `;
+
+    try{
+        affiches_plantes(plantes)
+    }
+    catch(e){
+         liste_plantes.innerHTML = `
+        <div class="col-span-full rounded-xl border border-red-200 bg-red-50 p-6 text-center">
+            <p class="text-red-700 font-semibold">
+                Une erreur est survenue !
+            </p>
+            <p class="text-sm text-red-600 mt-2">
+                Impossible d'afficher les plantes. Vérifiez votre connexion ou réessayez.
+            </p>
+        </div>
+    `;
+    }
+}
