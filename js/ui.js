@@ -1,4 +1,5 @@
 import { charger_plantes } from "./data.js";
+import { calculerKpis } from "./kpis.js";
 import { formulaire, nom, nomScientific, categorie, exposition, arrosage, quantite, prix, image } from "./validation.js";
 
 // Réccupérer toutes les plantes
@@ -21,7 +22,11 @@ export async function affiches_plantes(plantes) {
         return plantes.map((plante) => {
             liste_plantes.innerHTML += `<article>
         <div class="relative">
-        <img src=${plante.image} alt=${plante.name} class="w-full h-48 object-cover"/>
+      ${plante.image
+                    ? `<img src="${plante.image}" alt="${plante.name}" class="w-full h-48 object-cover"/>`
+                    : `<div class="w-full h-48 flex items-center justify-center bg-gray-100">
+       </div>`
+                }
         <span class="absolute top-3 left-3 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">${plante.category}</span>
         
         ${plante.quantity < 5 ? '<span class="absolute top-3 right-3 bg-red-700 text-white px-3 py-1 rounded-full text-xs font-semibold">Stock critique</span>' : ''}
@@ -69,7 +74,8 @@ export async function initialiser() {
     `;
 
     try {
-        affiches_plantes(plantes)
+        affiches_plantes(plantes);
+        afficherKpis(plantes);
     }
     catch (e) {
         liste_plantes.innerHTML = `
@@ -102,7 +108,20 @@ export async function ajouter_plante() {
     plantes = [...plantes, plante];
     formulaire.reset();
     affiches_plantes(plantes);
+    afficherKpis(plantes);
     const message_form = document.getElementById("form-message");
     message_form.textContent = "Plante ajoutée avec succès !";
     message_form.classList.add("message_ajout");
 };
+
+//Afficher les statistiques de dashboard
+export function afficherKpis() {
+    const kpi_references = document.getElementById("kpi-references");
+    const kpi_quantite = document.getElementById("kpi-quantite");
+    const kpi_valeur = document.getElementById("kpi-valeur");
+    let statistiques = calculerKpis(plantes);
+    kpi_quantite.textContent = `${statistiques.sum_quantite}`;
+    kpi_references.textContent = `${statistiques.reference}`;
+    kpi_valeur.textContent = `${statistiques.val_inventaire} Dh`
+
+}
