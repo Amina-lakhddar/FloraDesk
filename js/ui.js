@@ -1,15 +1,16 @@
 import { charger_plantes } from "./data.js";
+import { formulaire,nom,nomScientific,categorie,exposition,arrosage,quantite,prix,image} from "./validation.js";
 
 // Réccupérer toutes les plantes
-const plantes=await charger_plantes();
+export const plantes = await charger_plantes();
 // Affichage des plantes 
-export const liste_plantes=document.querySelector("#liste-plantes");
+export const liste_plantes = document.querySelector("#liste-plantes");
 
-export async function affiches_plantes(plantes){
-    liste_plantes.innerHTML="Chargement";
-    try{
-        liste_plantes.innerHTML="";
-        if(plantes.length===0){
+export async function affiches_plantes(plantes) {
+    liste_plantes.innerHTML = "Chargement";
+    try {
+        liste_plantes.innerHTML = "";
+        if (plantes.length === 0) {
             liste_plantes.innerHTML = `
                 <p class="col-span-full text-center text-gray-500 py-8">
                     Aucune plante à afficher.
@@ -17,8 +18,8 @@ export async function affiches_plantes(plantes){
             `;
             return;
         }
-        return plantes.map((plante)=>{
-        liste_plantes.innerHTML+=`<article>
+        return plantes.map((plante) => {
+            liste_plantes.innerHTML += `<article>
         <div class="relative">
         <img src=${plante.image} alt=${plante.name} class="w-full h-48 object-cover"/>
         <span class="absolute top-3 left-3 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">${plante.category}</span>
@@ -39,8 +40,8 @@ export async function affiches_plantes(plantes){
         </div>
         </article>
         `
-    })
-    }catch(e){
+        })
+    } catch (e) {
         liste_plantes.innerHTML = `
         <div class="col-span-full rounded-xl border border-red-200 bg-red-50 p-6 text-center">
             <p class="text-red-700 font-semibold">
@@ -56,7 +57,7 @@ export async function affiches_plantes(plantes){
 
 
 // Initialiser la page 
-export async function initialiser(){
+export async function initialiser() {
     liste_plantes.innerHTML = `
         <p class="col-span-full text-center text-green-700 py-10">
             <span class="block text-3xl mb-2">🌿</span>
@@ -64,11 +65,11 @@ export async function initialiser(){
         </p>
     `;
 
-    try{
+    try {
         affiches_plantes(plantes)
     }
-    catch(e){
-         liste_plantes.innerHTML = `
+    catch (e) {
+        liste_plantes.innerHTML = `
         <div class="col-span-full rounded-xl border border-red-200 bg-red-50 p-6 text-center">
             <p class="text-red-700 font-semibold">
                 Une erreur est survenue !
@@ -80,3 +81,22 @@ export async function initialiser(){
     `;
     }
 }
+
+// Fonction pour ajouter une nouvelle plante
+export async function ajouter_plante() {
+
+    let plante = {
+        id: Date.now(),
+        name: nom.value,
+        scientificName: nomScientific.value,
+        category: categorie.value,
+        exposition: exposition.value,
+        watering: arrosage.value,
+        quantity: Number(quantite.value),
+        price: Number(prix.value),
+        image: image.value
+    }
+    plantes.push(plante);
+    formulaire.reset();
+    affiches_plantes(plantes);
+};
