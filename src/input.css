@@ -19,3 +19,22 @@ input,
 select {
     font: inherit;
 }
+
+.success {
+     border: 2px solid green;
+}
+
+.error {
+    border: 2px solid red;
+
+}
+
+
+.message_success {
+    color: green;
+}
+
+
+.message_error {
+    color: red;
+}
