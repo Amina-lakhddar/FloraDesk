@@ -1,5 +1,5 @@
 import { charger_plantes } from "./data.js";
-import { formulaire,nom,nomScientific,categorie,exposition,arrosage,quantite,prix,image} from "./validation.js";
+import { formulaire, nom, nomScientific, categorie, exposition, arrosage, quantite, prix, image } from "./validation.js";
 
 // Réccupérer toutes les plantes
 export let plantes = await charger_plantes();
@@ -23,6 +23,9 @@ export async function affiches_plantes(plantes) {
         <div class="relative">
         <img src=${plante.image} alt=${plante.name} class="w-full h-48 object-cover"/>
         <span class="absolute top-3 left-3 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">${plante.category}</span>
+        
+        ${plante.quantity < 5 ? '<span class="absolute top-3 left-3 bg-green-100 text-red-700 px-3 py-1 rounded-full text-xs font-semibold">Stock critique</span>' : ''}
+        
         </div>
         <div class="p-5">
         <h3 class="text-sm italic text-gray-500 mt-1">${plante.name}</h3>
@@ -96,10 +99,10 @@ export async function ajouter_plante() {
         price: Number(prix.value),
         image: image.value
     }
-    plante=[...plantes,plante];
+    plantes = [...plantes, plante];
     formulaire.reset();
     affiches_plantes(plantes);
-    const message_form= document.getElementById("form-message");
+    const message_form = document.getElementById("form-message");
     message_form.textContent = "Plante ajoutée avec succès !";
     message_form.classList.add("message_ajout");
 };
