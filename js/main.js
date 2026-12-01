@@ -1,4 +1,4 @@
-import {initialiser,ajouter_plante} from "./ui.js";
+import {initialiser,ajouter_plante, plantes} from "./ui.js";
 import { verifier_champs,formulaire} from "./validation.js";
 
 // afficher toutes les cartes au recharge de la page
