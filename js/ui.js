@@ -24,7 +24,7 @@ export async function affiches_plantes(plantes) {
         <img src=${plante.image} alt=${plante.name} class="w-full h-48 object-cover"/>
         <span class="absolute top-3 left-3 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">${plante.category}</span>
         
-        ${plante.quantity < 5 ? '<span class="absolute top-3 left-3 bg-green-100 text-red-700 px-3 py-1 rounded-full text-xs font-semibold">Stock critique</span>' : ''}
+        ${plante.quantity < 5 ? '<span class="absolute top-3 right-3 bg-red-700 text-white px-3 py-1 rounded-full text-xs font-semibold">Stock critique</span>' : ''}
         
         </div>
         <div class="p-5">
