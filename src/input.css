@@ -38,3 +38,12 @@ select {
 .message_error {
     color: red;
 }
+
+
+.message_ajout {
+    color: green;
+    background-color: #dcfce7;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
