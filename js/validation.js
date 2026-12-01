@@ -116,7 +116,7 @@ export function verifier_champs() {
     //Vérification prix
 
     const message_prix = document.getElementById("message_prix");
-    if (regPrix.test(prix.value.trim())) {
+    if (regPrix.test(prix.value.trim()) && prix.value>0) {
         message_prix.textContent = `Prix Valide !`;
         prix.classList.add("success");
         prix.classList.remove("error")
