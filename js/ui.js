@@ -2,7 +2,7 @@ import { charger_plantes } from "./data.js";
 import { formulaire,nom,nomScientific,categorie,exposition,arrosage,quantite,prix,image} from "./validation.js";
 
 // Réccupérer toutes les plantes
-export const plantes = await charger_plantes();
+export let plantes = await charger_plantes();
 // Affichage des plantes 
 export const liste_plantes = document.querySelector("#liste-plantes");
 
@@ -96,7 +96,10 @@ export async function ajouter_plante() {
         price: Number(prix.value),
         image: image.value
     }
-    plantes.push(plante);
+    plante=[...plantes,plante];
     formulaire.reset();
     affiches_plantes(plantes);
+    const message_form= document.getElementById("form-message");
+    message_form.textContent = "Plante ajoutée avec succès !";
+    message_form.classList.add("message_ajout");
 };
