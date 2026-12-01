@@ -1,12 +1,13 @@
-
 <!doctype html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="FloraDesk - Gestion de l'inventaire d'une pépinière">
     <title>FloraDesk - Inventaire</title>
     <link rel="stylesheet" href="./src/output.css">
+    <link rel="stylesheet" href="./src/input.css">
 </head>
 
 <body class="min-h-screen bg-stone-50 text-slate-800">
@@ -16,8 +17,8 @@
         <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
 
             <a href="#accueil"
-               class="flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700"
-               aria-label="FloraDesk - Accueil">
+                class="flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700"
+                aria-label="FloraDesk - Accueil">
 
                 <span class="text-3xl" aria-hidden="true">🌿</span>
                 <span class="text-xl font-bold text-green-900">FloraDesk</span>
@@ -45,9 +46,7 @@
     <main id="accueil" class="mx-auto max-w-7xl px-4 pt-24 pb-8 sm:px-6 lg:px-8">
 
         <!-- DASHBOARD -->
-        <section id="tableau-de-bord"
-                 aria-labelledby="titre-page"
-                 class="mb-8">
+        <section id="tableau-de-bord" aria-labelledby="titre-page" class="mb-8">
 
             <p class="mb-2 text-sm font-semibold text-green-700">
                 Gestion de votre pépinière
@@ -65,8 +64,7 @@
 
 
         <!-- KPIs -->
-        <section aria-label="Indicateurs clés du stock"
-                 class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section aria-label="Indicateurs clés du stock" class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
             <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
                 <h2 class="text-sm font-medium text-slate-500">
@@ -104,8 +102,7 @@
 
 
         <!-- METEO -->
-        <section aria-labelledby="titre-meteo"
-                 class="mb-10 rounded-2xl bg-green-900 p-6 text-white shadow-sm sm:p-8">
+        <section aria-labelledby="titre-meteo" class="mb-10 rounded-2xl bg-green-900 p-6 text-white shadow-sm sm:p-8">
 
             <div class="grid gap-6 md:grid-cols-2 md:items-center">
 
@@ -121,24 +118,18 @@
                     <form id="meteo-form" class="mt-5 flex flex-col gap-3 sm:flex-row">
 
                         <div class="flex-1">
-                            <label for="ville-meteo"
-                                   class="mb-1 block text-sm font-medium text-green-50">
+                            <label for="ville-meteo" class="mb-1 block text-sm font-medium text-green-50">
                                 Ville
                             </label>
 
-                            <input
-                                id="ville-meteo"
-                                name="ville"
-                                type="text"
-                                placeholder="Ex. : Safi"
+                            <input id="ville-meteo" name="ville" type="text" placeholder="Ex. : Safi"
                                 autocomplete="address-level2"
                                 class="min-h-11 w-full rounded-lg border border-white bg-white px-3 text-slate-900 outline-none focus:ring-4 focus:ring-green-300"
-                                aria-describedby="meteo-message"
-                            >
+                                aria-describedby="meteo-message">
                         </div>
 
                         <button type="submit"
-                                class="min-h-11 self-end rounded-lg bg-lime-300 px-5 py-2.5 font-semibold text-green-950 hover:bg-lime-200 focus:outline-none focus:ring-4 focus:ring-white">
+                            class="min-h-11 self-end rounded-lg bg-lime-300 px-5 py-2.5 font-semibold text-green-950 hover:bg-lime-200 focus:outline-none focus:ring-4 focus:ring-white">
                             Consulter
                         </button>
 
@@ -146,8 +137,7 @@
                 </div>
 
 
-                <div class="rounded-xl border border-green-700 bg-green-800 p-5"
-                     aria-live="polite">
+                <div class="rounded-xl border border-green-700 bg-green-800 p-5" aria-live="polite">
 
                     <p id="meteo-ville" class="font-semibold">
                         Météo actuelle
@@ -179,9 +169,7 @@
                         Conseil d'entretien : --
                     </p>
 
-                    <p id="meteo-message"
-                       class="mt-2 text-sm text-green-100"
-                       role="status">
+                    <p id="meteo-message" class="mt-2 text-sm text-green-100" role="status">
                     </p>
 
                 </div>
@@ -191,9 +179,7 @@
 
 
         <!-- INVENTAIRE -->
-        <section id="inventaire"
-                 aria-labelledby="titre-inventaire"
-                 class="mb-10">
+        <section id="inventaire" aria-labelledby="titre-inventaire" class="mb-10">
 
             <div class="mb-5">
 
@@ -212,32 +198,22 @@
             <div class="mb-5 grid gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm md:grid-cols-3">
 
                 <div>
-                    <label for="recherche-plante"
-                           class="mb-1.5 block text-sm font-medium">
+                    <label for="recherche-plante" class="mb-1.5 block text-sm font-medium">
                         Rechercher une plante
                     </label>
 
-                    <input
-                        id="recherche-plante"
-                        name="recherche"
-                        type="search"
-                        placeholder="Nom commun ou scientifique"
-                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-                    >
+                    <input id="recherche-plante" name="recherche" type="search" placeholder="Nom commun ou scientifique"
+                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100">
                 </div>
 
 
                 <div>
-                    <label for="filtre-categorie"
-                           class="mb-1.5 block text-sm font-medium">
+                    <label for="filtre-categorie" class="mb-1.5 block text-sm font-medium">
                         Filtrer par catégorie
                     </label>
 
-                    <select
-                        id="filtre-categorie"
-                        name="categorie"
-                        class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-                    >
+                    <select id="filtre-categorie" name="categorie"
+                        class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100">
                         <option value="toutes">Toutes les catégories</option>
                         <option value="interieur">Plante d'intérieur</option>
                         <option value="aromatique">Aromatique</option>
@@ -248,16 +224,12 @@
 
 
                 <div>
-                    <label for="tri-plantes"
-                           class="mb-1.5 block text-sm font-medium">
+                    <label for="tri-plantes" class="mb-1.5 block text-sm font-medium">
                         Trier par
                     </label>
 
-                    <select
-                        id="tri-plantes"
-                        name="tri"
-                        class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-                    >
+                    <select id="tri-plantes" name="tri"
+                        class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100">
                         <option value="nom-asc">Nom (A-Z)</option>
                         <option value="nom-desc">Nom (Z-A)</option>
                         <option value="prix-asc">Prix croissant</option>
@@ -273,10 +245,7 @@
             <!-- STOCK CRITIQUE -->
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
 
-                <p id="inventaire-message"
-                   class="text-sm text-slate-600"
-                   role="status"
-                   aria-live="polite">
+                <p id="inventaire-message" class="text-sm text-slate-600" role="status" aria-live="polite">
                     Inventaire des plantes
                 </p>
 
@@ -288,9 +257,7 @@
 
 
             <!-- PLANTS LIST -->
-            <div id="liste-plantes"
-                 class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-                 aria-label="Liste des plantes">
+            <div id="liste-plantes" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Liste des plantes">
 
                 <!-- Les cartes des plantes seront ajoutées ici avec JavaScript. -->
 
@@ -298,7 +265,7 @@
 
 
             <!-- EMPTY STATE -->
-            <div id="empty-state"
+            <!-- <div id="empty-state"
                  class="rounded-2xl border border-dashed border-stone-300 bg-white px-5 py-10 text-center">
 
                 <p class="text-lg font-semibold text-slate-800">
@@ -309,15 +276,14 @@
                     Les plantes de l'inventaire apparaîtront ici.
                 </p>
 
-            </div>
+            </div> -->
 
         </section>
 
 
         <!-- FORMULAIRE PLANTE -->
-        <section id="formulaire-plante"
-                 aria-labelledby="titre-formulaire"
-                 class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
+        <section id="formulaire-plante" aria-labelledby="titre-formulaire"
+            class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
 
             <div class="mb-6">
 
@@ -332,183 +298,110 @@
             </div>
 
 
-            <form id="plante-form"
-                  class="grid gap-5 sm:grid-cols-2"
-                  novalidate>
 
+            <form id="plante-form" class="grid gap-5 sm:grid-cols-2" novalidate>
 
                 <!-- NOM -->
                 <div>
-                    <label for="nom-plante"
-                           class="mb-1.5 block text-sm font-medium">
-                        Nom
-                        <span class="text-red-600" aria-hidden="true">*</span>
+                    <label for="nom-plante" class="mb-1.5 block text-sm font-medium">
+                        Nom de la plante *
                     </label>
-
-                    <input
-                        id="nom-plante"
-                        name="nom"
-                        type="text"
-                        required
-                        aria-required="true"
-                        aria-describedby="nom-erreur"
-                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-                    >
-
-                    <p id="nom-erreur"
-                       class="mt-1 text-xs text-red-600"
-                       aria-live="polite">
-                    </p>
+                    <input id="nom-plante" name="name" type="text" required
+                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3" placeholder="Ex : Menthe Verte">
+                    <span id="error_nom"></span>
                 </div>
 
+                <!-- NOM SCIENTIFIQUE -->
+                <div>
+                    <label for="nom-scientifique" class="mb-1.5 block text-sm font-medium">
+                        Nom scientifique
+                    </label>
+                    <input id="nom-scientifique" name="scientificName" type="text"
+                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3"
+                        placeholder="Ex : Mentha spicata">
+                </div>
 
                 <!-- CATEGORIE -->
-                <div>
-                    <label for="categorie-plante"
-                           class="mb-1.5 block text-sm font-medium">
-                        Catégorie
-                        <span class="text-red-600" aria-hidden="true">*</span>
-                    </label>
-
-                    <select
-                        id="categorie-plante"
-                        name="categorie"
-                        required
-                        aria-required="true"
-                        class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-                    >
-                        <option value="">Choisir une catégorie</option>
-                        <option value="interieur">Plante d'intérieur</option>
-                        <option value="aromatique">Aromatique</option>
-                        <option value="fruitier">Arbre fruitier</option>
-                        <option value="succulente">Succulente</option>
-                    </select>
-                </div>
-
+                <select id="categorie-plante" name="category" required
+                    class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3">
+                    <option value="" disabled selected>Choisir une catégorie</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Succulente">Succulente</option>
+                </select>
+                <span id="message_categorie"></span>
 
                 <!-- EXPOSITION -->
-                <div>
-                    <label for="exposition-plante"
-                           class="mb-1.5 block text-sm font-medium">
-                        Exposition
-                        <span class="text-red-600" aria-hidden="true">*</span>
-                    </label>
+                <select id="exposition-plante" name="exposition" required
+                    class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3">
+                    <option value="" disabled selected>Choisir une exposition</option>
+                    <option value="Plein soleil">Plein soleil</option>
+                    <option value="Mi-ombre">Mi-ombre</option>
+                    <option value="Ombre">Ombre</option>
+                </select>
+                <span id="message_exposition"></span>
 
-                    <select
-                        id="exposition-plante"
-                        name="exposition"
-                        required
-                        aria-required="true"
-                        class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-                    >
-                        <option value="">Choisir une exposition</option>
-                        <option value="soleil">Plein soleil</option>
-                        <option value="mi-ombre">Mi-ombre</option>
-                        <option value="ombre">Ombre</option>
-                    </select>
-                </div>
-
+                <!-- ARROSAGE -->
+                <select id="arrosage-plante" name="watering" required
+                    class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3">
+                    <option value="" disabled selected>Choisir une fréquence</option>
+                    <option value="Faible">Faible</option>
+                    <option value="Modéré">Modéré</option>
+                    <option value="Fréquent">Fréquent</option>
+                </select>
+                <span id="message_arrosage"></span>
 
                 <!-- QUANTITE -->
                 <div>
-                    <label for="quantite-plante"
-                           class="mb-1.5 block text-sm font-medium">
-                        Quantité
-                        <span class="text-red-600" aria-hidden="true">*</span>
+                    <label for="quantite-plante" class="mb-1.5 block text-sm font-medium">
+                        Quantité *
                     </label>
-
-                    <input
-                        id="quantite-plante"
-                        name="quantite"
-                        type="number"
-                        min="0"
-                        step="1"
-                        required
-                        aria-required="true"
-                        aria-describedby="quantite-erreur"
-                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-                    >
-
-                    <p id="quantite-erreur"
-                       class="mt-1 text-xs text-red-600"
-                       aria-live="polite">
-                    </p>
+                    <input id="quantite-plante" name="quantity" type="number" min="0" step="1" required
+                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3">
+                    <span id="message_quantite"></span>
                 </div>
-
 
                 <!-- PRIX -->
                 <div>
-                    <label for="prix-plante"
-                           class="mb-1.5 block text-sm font-medium">
-                        Prix unitaire (DH)
-                        <span class="text-red-600" aria-hidden="true">*</span>
+                    <label for="prix-plante" class="mb-1.5 block text-sm font-medium">
+                        Prix unitaire (DH) *
                     </label>
-
-                    <input
-                        id="prix-plante"
-                        name="prix"
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        required
-                        aria-required="true"
-                        aria-describedby="prix-erreur"
-                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-                    >
-
-                    <p id="prix-erreur"
-                       class="mt-1 text-xs text-red-600"
-                       aria-live="polite">
-                    </p>
+                    <input id="prix-plante" name="price" type="number" min="0" step="0.01" required
+                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3">
+                    <span id="message_prix"></span>
                 </div>
 
-
-                <!-- IMAGE URL -->
+                <!-- IMAGE -->
                 <div>
-                    <label for="image-plante"
-                           class="mb-1.5 block text-sm font-medium">
+                    <label for="image-plante" class="mb-1.5 block text-sm font-medium">
                         URL de l'image
-                        <span class="text-slate-500">(optionnelle)</span>
                     </label>
-
-                    <input
-                        id="image-plante"
-                        name="image"
-                        type="url"
-                        placeholder="https://..."
-                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-                    >
+                    <input id="image-plante" name="image" type="url" placeholder="https://..."
+                        class="min-h-11 w-full rounded-lg border border-stone-300 px-3">
+                    <span id="message_image"></span>
                 </div>
-
 
                 <!-- BUTTONS -->
-                <div class="flex flex-col-reverse gap-3 border-t border-stone-100 pt-5 sm:col-span-2 sm:flex-row sm:justify-end">
+                <div
+                    class="flex flex-col-reverse gap-3 border-t border-stone-100 pt-5 sm:col-span-2 sm:flex-row sm:justify-end">
 
-                    <button
-                        type="reset"
-                        class="min-h-11 rounded-lg border border-stone-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-green-700"
-                    >
+                    <button type="reset"
+                        class="min-h-11 rounded-lg border border-stone-300 px-5 py-2.5 font-semibold hover:bg-stone-50">
                         Annuler
                     </button>
 
-                    <button
-                        id="submit-plante"
-                        type="submit"
-                        class="min-h-11 rounded-lg bg-green-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-900 focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2"
-                    >
+                    <button id="submit-plante" type="submit"
+                        class="min-h-11 rounded-lg bg-green-800 px-5 py-2.5 font-semibold text-white hover:bg-green-900">
                         Enregistrer
                     </button>
 
                 </div>
 
-
-                <p id="form-message"
-                   class="text-sm text-slate-600 sm:col-span-2"
-                   role="status"
-                   aria-live="polite">
-                </p>
+                <p id="form-message" class="text-sm sm:col-span-2" role="status"></p>
 
             </form>
+
 
         </section>
 
@@ -523,6 +416,7 @@
         </p>
 
     </footer>
-    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/main.js"></script>
 </body>
+
 </html>
