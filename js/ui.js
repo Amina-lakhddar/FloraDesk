@@ -1,6 +1,6 @@
 import { charger_plantes } from "./data.js";
 import { calculerKpis } from "./kpis.js";
-import { formulaire, nom, nomScientific, categorie, exposition, arrosage, quantite, prix, image } from "./validation.js";
+import { formulaire, nom, nomScientific, categorie, exposition, arrosage, quantite, prix, image, verifier_champs } from "./validation.js";
 
 // Réccupérer toutes les plantes
 export let plantes = await charger_plantes();
@@ -128,15 +128,66 @@ export function afficherKpis() {
 
 
 //Supprimer une plante
-export function supprimerPlante(id){
-    let plante_supprimee=plantes.find(plante=>plante.id===id);
+export function supprimerPlante(id) {
+    let plante_supprimee = plantes.find(plante => plante.id === id);
     // console.log(plante_supprimee)
-    let confirmation=confirm(`Supprimer « ${plante_supprimee.name} » ?`);
+    let confirmation = confirm(`Supprimer « ${plante_supprimee.name} » ?`);
 
-    if(confirmation){
-        plantes=plantes.filter(plante=>plante.id!==id);
+    if (confirmation) {
+        plantes = plantes.filter(plante => plante.id !== id);
         // console.log(plantes);
         initialiser();
         alert("Plante supprimée avec succées.")
     }
+};
+
+
+// Fonction pour modifier une plante 
+export function demarrerModification(id) {
+    let plante_modifier = plantes.find(plante => plante.id === id);
+    // console.log(plante_modifier);
+    // nom, nomScientific, categorie, exposition, arrosage, quantite, prix, image
+
+
+    // Remlire le formulaire
+    nom.value = plante_modifier.name;
+    nomScientific.value = plante_modifier.scientificName;
+    categorie.value = plante_modifier.category;
+    exposition.value = plante_modifier.exposition;
+    arrosage.value = plante_modifier.watering;
+    quantite.value = plante_modifier.quantity;
+    prix.value = plante_modifier.price;
+    image.value = plante_modifier.image;
+
+    let btn_submit = document.getElementById("submit-plante");
+    btn_submit.textContent = "Modifier";
+    // verifier_champs();
+
+    // Aller vers le formulaire de modification
+    formulaire.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    let nouvelle_plante = {
+        name:nom.value,
+        scientificName:nomScientific.value,
+        category:categorie.value,
+        exposition:exposition.value,
+        watering:arrosage.value,
+        quantity:quantite.value,
+        price: prix.value,
+        image:image.value
+    };
+
+    plantes=plantes.map((plante)=>{
+       return  plante.id===id ? {...plante,...nouvelle_plante}:plante
+    });
+    formulaire.reset();
+    affiches_plantes(plantes);
+    afficherKpis(plantes);
+    const message_form = document.getElementById("form-message");
+    message_form.textContent = "Plante modifiée avec succès !";
+    message_form.classList.add("message_ajout");
+    btn_submit.textContent = "Ajouter";
 }
