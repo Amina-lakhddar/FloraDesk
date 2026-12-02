@@ -1,3 +1,5 @@
+import { plantes } from "./ui.js";
+
 //Ajouter une nouvelle plante
 export const formulaire = document.querySelector("#plante-form");
 export const nom = document.querySelector("#nom-plante");
@@ -16,17 +18,41 @@ const regPrix = /^\d+([.,]\d{1,2})?$/;
 const regImage = /^https?:\/\/\S+\.(jpe?g|png|webp|gif|svg)$/i;
 
 
+//verification de nom si déjà existe 
+const message_nom = document.getElementById("error_nom");
+function verifierNom(nom, champs) {
+    if (plantes.some((ele) => {
+        return ele.name.trim().toLowerCase() === nom.trim().toLowerCase();
+    })) {
+        message_nom.textContent = "Ce nom existe déjà !";
+
+        champs.classList.remove("success");
+        champs.classList.add("error");
+
+        message_nom.classList.remove("message_success");
+        message_nom.classList.add("message_error");
+        return true;
+    }
+    return false
+}
+
+
+
 export function verifier_champs() {
     let valide = true;
     // verification Nom
-    const message_nom = document.getElementById("error_nom");
     if (regNom.test(nom.value.trim())) {
-        message_nom.textContent = "Nom Valide !";
-        nom.classList.add("success");
-        nom.classList.remove("error")
+        if (verifierNom(nom.value, nom)) {
+            valide = false
+        }
+        else {
+            message_nom.textContent = "Nom Valide !";
+            nom.classList.add("success");
+            nom.classList.remove("error")
 
-        message_nom.classList.add("message_success");
-        message_nom.classList.remove("message_error");
+            message_nom.classList.add("message_success");
+            message_nom.classList.remove("message_error");
+        }
     } else {
         message_nom.textContent = "Nom Invalide!";
         nom.classList.remove("success");
@@ -116,7 +142,7 @@ export function verifier_champs() {
     //Vérification prix
 
     const message_prix = document.getElementById("message_prix");
-    if (regPrix.test(prix.value.trim()) && prix.value>0) {
+    if (regPrix.test(prix.value.trim()) && prix.value > 0) {
         message_prix.textContent = `Prix Valide !`;
         prix.classList.add("success");
         prix.classList.remove("error")
