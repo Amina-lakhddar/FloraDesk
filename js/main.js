@@ -1,53 +1,50 @@
-import { initialiser, ajouter_plante, plantes, liste_plantes , supprimerPlante , demarrerModification} from "./ui.js";
-import { verifier_champs, formulaire } from "./validation.js";
+import { initialiser, ajouter_plante, plantes, liste_plantes, supprimerPlante, demarrerModification, btn_submit, modifier_plante, id_plante_en_cours } from "./ui.js";
+import { verifier_champs, verifierNom, formulaire } from "./validation.js";
 
 // afficher toutes les cartes au recharge de la page
 await initialiser();
-
 // Validation des champs du formulaire
 formulaire.addEventListener('input', () => {
-    verifier_champs()
+    verifier_champs(plantes, id_plante_en_cours)
 });
 
 // enregistrer une plante ajoutée
 formulaire.addEventListener('submit', (e) => {
-    e.preventDefault()
-    if (verifier_champs()) {
-        ajouter_plante();
-        formulaire.reset();
-        initialiser();
-    }
+    e.preventDefault();
+    if (verifier_champs(plantes, id_plante_en_cours)) {
+        if (id_plante_en_cours === null) {
+            ajouter_plante();
+        } else {
+            modifier_plante()
+        }
 
+    }
 });
 
 
 //Modifier ou supprimer une plante
 liste_plantes.addEventListener('click', (e) => {
     let btn_modifier = e.target.closest("[data-action='modifier']");
-    let btn_supprimer=e.target.closest("[data-action='supprimer']");
-
-
-    // if (!btn_modifier) {
-    //     return
-    // };
-
-    // if(!btn_supprimer){
-    //     return;
-    // };
-
+    let btn_supprimer = e.target.closest("[data-action='supprimer']");
 
     if (btn_modifier) {
         let id_modifier = btn_modifier.dataset.id;
         // console.log(id_modifier);
-        let id =plantes.find(plante=>plante.id===id_modifier).id;
+        let id = plantes.find(plante => plante.id === id_modifier).id;
         // console.log(id);
         demarrerModification(id);
     };
 
-    if(btn_supprimer){
-        let id_supprimer= btn_supprimer.dataset.id;
+    if (btn_supprimer) {
+        let id_supprimer = btn_supprimer.dataset.id;
 
-        let id =plantes.find(plante=>plante.id===id_supprimer).id;
+        let id = plantes.find(plante => plante.id === id_supprimer).id;
         supprimerPlante(id);
     }
+});
+
+//annuler la modification
+let btn_annuler=document.getElementById("Annuler_formulaire");
+btn_annuler.addEventListener('click',()=>{
+    btn_submit.textContent="Enregistrer";
 })
