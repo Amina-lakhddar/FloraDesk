@@ -120,8 +120,8 @@ export function afficherKpis() {
     const kpi_quantite = document.getElementById("kpi-quantite");
     const kpi_valeur = document.getElementById("kpi-valeur");
     let statistiques = calculerKpis(plantes);
-    kpi_quantite.textContent = `${statistiques.sum_quantite}`;
-    kpi_references.textContent = `${statistiques.reference}`;
-    kpi_valeur.textContent = `${statistiques.val_inventaire} Dh`
+    kpi_quantite.textContent = `${statistiques.sum_quantite.toLocaleString("fr-FR")}`;
+    kpi_references.textContent = `${statistiques.reference.toLocaleString("fr-FR")}`;
+    kpi_valeur.textContent = `${statistiques.val_inventaire.toLocaleString("fr-FR")} Dh`
 
 }
