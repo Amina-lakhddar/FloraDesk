@@ -2,6 +2,8 @@ import { charger_plantes } from "./data.js";
 import { calculerKpis } from "./kpis.js";
 import { formulaire, nom, nomScientific, categorie, exposition, arrosage, quantite, prix, image, verifier_champs } from "./validation.js";
 
+
+export let id_plante_en_cours = null;
 // Réccupérer toutes les plantes
 export let plantes = await charger_plantes();
 // Affichage des plantes 
@@ -92,6 +94,9 @@ export async function initialiser() {
 }
 
 // Fonction pour ajouter une nouvelle plante
+
+let message_form = document.getElementById("form-message");
+
 export async function ajouter_plante() {
 
     let plante = {
@@ -106,10 +111,10 @@ export async function ajouter_plante() {
         image: image.value
     }
     plantes = [...plantes, plante];
+    id_plante_en_cours=null;
     formulaire.reset();
     affiches_plantes(plantes);
     afficherKpis(plantes);
-    const message_form = document.getElementById("form-message");
     message_form.textContent = "Plante ajoutée avec succès !";
     message_form.classList.add("message_ajout");
 };
@@ -142,13 +147,12 @@ export function supprimerPlante(id) {
 };
 
 
+export let btn_submit = document.getElementById("submit-plante");
 // Fonction pour modifier une plante 
 export function demarrerModification(id) {
     let plante_modifier = plantes.find(plante => plante.id === id);
-    // console.log(plante_modifier);
-    // nom, nomScientific, categorie, exposition, arrosage, quantite, prix, image
 
-
+    id_plante_en_cours=id;
     // Remlire le formulaire
     nom.value = plante_modifier.name;
     nomScientific.value = plante_modifier.scientificName;
@@ -159,16 +163,16 @@ export function demarrerModification(id) {
     prix.value = plante_modifier.price;
     image.value = plante_modifier.image;
 
-    let btn_submit = document.getElementById("submit-plante");
     btn_submit.textContent = "Modifier";
-    // verifier_champs();
 
     // Aller vers le formulaire de modification
     formulaire.scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
+};
 
+export function modifier_plante(){
     let nouvelle_plante = {
         name:nom.value,
         scientificName:nomScientific.value,
@@ -181,13 +185,12 @@ export function demarrerModification(id) {
     };
 
     plantes=plantes.map((plante)=>{
-       return  plante.id===id ? {...plante,...nouvelle_plante}:plante
+       return  plante.id===id_plante_en_cours ? {...plante,...nouvelle_plante}:plante
     });
     formulaire.reset();
     affiches_plantes(plantes);
     afficherKpis(plantes);
-    const message_form = document.getElementById("form-message");
     message_form.textContent = "Plante modifiée avec succès !";
     message_form.classList.add("message_ajout");
-    btn_submit.textContent = "Ajouter";
+    btn_submit.textContent = "Enregistrer";
 }
