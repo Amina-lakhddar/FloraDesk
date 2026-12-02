@@ -20,7 +20,7 @@ export async function affiches_plantes(plantes) {
             return;
         }
         return plantes.map((plante) => {
-            liste_plantes.innerHTML += `<article>
+            liste_plantes.innerHTML += `<article data-id=${plante.id}>
         <div class="relative">
       ${plante.image
                     ? `<img src="${plante.image}" alt="${plante.name}" class="w-full h-48 object-cover"/>`
@@ -42,8 +42,8 @@ export async function affiches_plantes(plantes) {
             </div>
         </div>
         <div class="flex gap-3 mt-5">
-            <button data-id="${plante.id}" class=" btn-modifier flex-1 bg-blue-50 text-blue-600 py-2 rounded-lg hover:bg-blue-100 transition">Modifier</boutton>
-            <button data-id="${plante.id}" class=" btn-supprimer flex-1 bg-red-50 text-red-600 py-2 rounded-lg hover:bg-red-100 transition">Supprimer</boutton>
+            <button type="button" data-action="modifier" data-id="${plante.id}" class=" btn-modifier flex-1 bg-blue-50 text-blue-600 py-2 rounded-lg hover:bg-blue-100 transition">Modifier</boutton>
+            <button type="button" data-action="supprimer" data-id="${plante.id}" class=" btn-supprimer flex-1 bg-red-50 text-red-600 py-2 rounded-lg hover:bg-red-100 transition">Supprimer</boutton>
         </div>
         </div>
         </article>
@@ -124,4 +124,19 @@ export function afficherKpis() {
     kpi_references.textContent = `${statistiques.reference.toLocaleString("fr-FR")}`;
     kpi_valeur.textContent = `${statistiques.val_inventaire.toLocaleString("fr-FR")} Dh`
 
+};
+
+
+//Supprimer une plante
+export function supprimerPlante(id){
+    let plante_supprimee=plantes.find(plante=>plante.id===id);
+    // console.log(plante_supprimee)
+    let confirmation=confirm(`Supprimer « ${plante_supprimee.name} » ?`);
+
+    if(confirmation){
+        plantes=plantes.filter(plante=>plante.id!==id);
+        // console.log(plantes);
+        initialiser();
+        alert("Plante supprimée avec succées.")
+    }
 }
