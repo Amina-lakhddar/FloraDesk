@@ -1,5 +1,3 @@
-import { plantes } from "./ui.js";
-
 //Ajouter une nouvelle plante
 export const formulaire = document.querySelector("#plante-form");
 export const nom = document.querySelector("#nom-plante");
@@ -15,53 +13,50 @@ export const image = document.querySelector("#image-plante")
 const regNom = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,39}$/;
 const regQuntite = /^\d+$/;
 const regPrix = /^\d+([.,]\d{1,2})?$/;
-const regImage = /^https?:\/\/\S+\.(jpe?g|png|webp|gif|svg)$/i;
+const regImage = /^https?:\/\/[^\s]+$/i;
 
 
-//verification de nom si déjà existe 
+//verification de nom si déjà existe  (ajout)
 const message_nom = document.getElementById("error_nom");
-function verifierNom(nom, champs) {
-    if (plantes.some((ele) => {
-        return ele.name.trim().toLowerCase() === nom.trim().toLowerCase();
-    })) {
-        message_nom.textContent = "Ce nom existe déjà !";
-
-        champs.classList.remove("success");
-        champs.classList.add("error");
-
-        message_nom.classList.remove("message_success");
-        message_nom.classList.add("message_error");
-        return true;
-    }
-    return false
+export function verifierNom(nomSaisi, plantes, id_enCours = null) {
+    return plantes.some((plante) => {
+        return plante.name.trim().toLowerCase() === nomSaisi.trim().toLowerCase() && plante.id !== id_enCours;
+    })
 }
 
-
-
-export function verifier_champs() {
+export function verifier_champs(plantes, id_enCours = null) {
     let valide = true;
     // verification Nom
     if (regNom.test(nom.value.trim())) {
-        if (verifierNom(nom.value, nom)) {
-            valide = false
-        }
-        else {
+
+        if (verifierNom(nom.value, plantes, id_enCours)) {
+            message_nom.textContent = "Ce nom existe déjà !";
+            nom.classList.remove("success");
+            nom.classList.add("error");
+
+            message_nom.classList.remove("message_success");
+            message_nom.classList.add("message_error");
+
+            valide = false;
+        } else {
             message_nom.textContent = "Nom Valide !";
             nom.classList.add("success");
-            nom.classList.remove("error")
+            nom.classList.remove("error");
 
             message_nom.classList.add("message_success");
             message_nom.classList.remove("message_error");
         }
+
     } else {
-        message_nom.textContent = "Nom Invalide!";
+        message_nom.textContent = "Nom Invalide !";
         nom.classList.remove("success");
-        nom.classList.add("error")
+        nom.classList.add("error");
 
         message_nom.classList.remove("message_success");
         message_nom.classList.add("message_error");
+
         valide = false;
-    };
+    }
 
     // Vérification catégorie
     const message_categorie = document.getElementById("message_categorie");
