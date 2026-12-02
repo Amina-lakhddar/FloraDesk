@@ -27,7 +27,6 @@
     --color-blue-600: oklch(54.6% 0.245 262.881);
     --color-slate-500: oklch(55.4% 0.046 257.417);
     --color-slate-600: oklch(44.6% 0.043 257.281);
-    --color-slate-700: oklch(37.2% 0.044 257.287);
     --color-slate-800: oklch(27.9% 0.041 260.031);
     --color-slate-900: oklch(20.8% 0.042 265.755);
     --color-gray-50: oklch(98.5% 0.002 247.839);
@@ -229,6 +228,9 @@
   .top-3 {
     top: calc(var(--spacing) * 3);
   }
+  .right-3 {
+    right: calc(var(--spacing) * 3);
+  }
   .left-0 {
     left: 0px;
   }
@@ -412,6 +414,9 @@
   }
   .bg-red-50 {
     background-color: var(--color-red-50);
+  }
+  .bg-red-700 {
+    background-color: var(--color-red-700);
   }
   .bg-stone-50 {
     background-color: var(--color-stone-50);
@@ -689,6 +694,25 @@ body {
 }
 button, input, select {
   font: inherit;
+}
+.success {
+  border: 2px solid green;
+}
+.error {
+  border: 2px solid red;
+}
+.message_success {
+  color: green;
+}
+.message_error {
+  color: red;
+}
+.message_ajout {
+  color: green;
+  background-color: #dcfce7;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
 }
 @property --tw-border-style {
   syntax: "*";
