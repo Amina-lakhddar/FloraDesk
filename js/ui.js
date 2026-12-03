@@ -1,4 +1,4 @@
-import { charger_plantes } from "./data.js";
+import { charger_plantes, charger_meteo_ville } from "./data.js";
 import { calculerKpis } from "./kpis.js";
 import { formulaire, nom, nomScientific, categorie, exposition, arrosage, quantite, prix, image, verifier_champs } from "./validation.js";
 
@@ -111,7 +111,7 @@ export async function ajouter_plante() {
         image: image.value
     }
     plantes = [...plantes, plante];
-    id_plante_en_cours=null;
+    id_plante_en_cours = null;
     formulaire.reset();
     affiches_plantes(plantes);
     afficherKpis(plantes);
@@ -152,7 +152,7 @@ export let btn_submit = document.getElementById("submit-plante");
 export function demarrerModification(id) {
     let plante_modifier = plantes.find(plante => plante.id === id);
 
-    id_plante_en_cours=id;
+    id_plante_en_cours = id;
     // Remlire le formulaire
     nom.value = plante_modifier.name;
     nomScientific.value = plante_modifier.scientificName;
@@ -172,20 +172,20 @@ export function demarrerModification(id) {
     });
 };
 
-export function modifier_plante(){
+export function modifier_plante() {
     let nouvelle_plante = {
-        name:nom.value,
-        scientificName:nomScientific.value,
-        category:categorie.value,
-        exposition:exposition.value,
-        watering:arrosage.value,
-        quantity:quantite.value,
+        name: nom.value,
+        scientificName: nomScientific.value,
+        category: categorie.value,
+        exposition: exposition.value,
+        watering: arrosage.value,
+        quantity: quantite.value,
         price: prix.value,
-        image:image.value
+        image: image.value
     };
 
-    plantes=plantes.map((plante)=>{
-       return  plante.id===id_plante_en_cours ? {...plante,...nouvelle_plante}:plante
+    plantes = plantes.map((plante) => {
+        return plante.id === id_plante_en_cours ? { ...plante, ...nouvelle_plante } : plante
     });
     formulaire.reset();
     affiches_plantes(plantes);
@@ -193,4 +193,51 @@ export function modifier_plante(){
     message_form.textContent = "Plante modifiée avec succès !";
     message_form.classList.add("message_ajout");
     btn_submit.textContent = "Enregistrer";
+};
+
+
+
+// afficher les statistique de la meteo
+let meteo_temperature = document.getElementById("meteo-temperature");
+let meteo_vent = document.getElementById("meteo-vent");
+let meteo_pluie = document.getElementById("meteo-pluie");
+let meteo_conseil=document.getElementById("meteo-conseil");
+export async function afficher_meteo(ville) {
+    try {
+        let meteo = await charger_meteo_ville(ville);
+        meteo_temperature.textContent = `${meteo.current.temperature_2m} °C`;
+
+        meteo_vent.textContent = `${meteo.current.wind_speed_10m} km/h`;
+
+        meteo_pluie.textContent=`${meteo.current.precipitation}`;
+        let conseil_entre=conseil(meteo);
+        meteo_conseil.textContent=conseil_entre
+    }catch(e){
+        meteo_conseil.textContent = "Une erreur est survenue lors du chargement de la météo.";
+    }
+};
+
+function conseil(meteo){
+    let temperature = meteo.current.temperature_2m;
+    let vent = meteo.current.wind_speed_10m;
+    let pluie = meteo.current.precipitation;
+
+    if (pluie > 0) {
+        return "🌧️ Il pleut actuellement. Évitez d'arroser vos plantes.";
+    }
+
+    if (temperature >= 35) {
+        return "☀️ Forte chaleur ! Arrosez vos plantes tôt le matin et évitez le soleil direct.";
+    }
+
+    if (temperature <= 5) {
+        return "❄️ Température basse ! Protégez vos plantes du froid.";
+    }
+
+    if (vent >= 30) {
+        return "💨 Vent fort ! Protégez vos plantes et évitez de les laisser exposées.";
+    }
+
+    return "🌿 Conditions favorables ! Continuez votre entretien habituel.";
+
 }
