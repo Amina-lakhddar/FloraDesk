@@ -241,3 +241,12 @@ function conseil(meteo){
     return "🌿 Conditions favorables ! Continuez votre entretien habituel.";
 
 }
+
+
+// Rechercher par nom commun ou scientifique
+export function chercher_nom(liste,nom){
+    return liste.filter(elem=>{
+        return elem.name.trim().toLowerCase().includes(nom.trim().toLowerCase()) || elem.scientificName.trim().toLowerCase().includes(nom.trim().toLowerCase())
+    }
+    )
+};
