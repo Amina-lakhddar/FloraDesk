@@ -243,10 +243,50 @@ function conseil(meteo){
 }
 
 
+// Récupérer les éléments HTML
+let recherche_plante = document.getElementById("recherche-plante");
+let filtre_categorie = document.getElementById("filtre-categorie");
+
 // Rechercher par nom commun ou scientifique
-export function chercher_nom(liste,nom){
-    return liste.filter(elem=>{
-        return elem.name.trim().toLowerCase().includes(nom.trim().toLowerCase()) || elem.scientificName.trim().toLowerCase().includes(nom.trim().toLowerCase())
+export function chercher_nom(liste, nom) {
+    return liste.filter(elem => {
+        return elem.name.trim().toLowerCase().includes(nom.trim().toLowerCase()) ||
+            elem.scientificName.trim().toLowerCase().includes(nom.trim().toLowerCase());
+    });
+}
+
+// Filtrer les plantes par catégorie
+export function filter_categorie(liste, categorie) {
+    return liste.filter(plante =>
+        plante.category.toLowerCase().includes(categorie.toLowerCase())
+    );
+}
+
+// Combiner recherche et filtrage
+export function filtrer_chercher_plante(liste, nom, categorie) {
+    let resultat = liste;
+
+    if (nom !== "") {
+        resultat = chercher_nom(resultat, nom);
     }
-    )
-};
+
+    if (categorie !== "toutes") {
+        resultat = filter_categorie(resultat, categorie);
+    }
+
+    return resultat;
+}
+
+// Appliquer les filtres
+export function appliquerFiltres() {
+    let nom_cherche = recherche_plante.value.trim();
+    let categorie_selected = filtre_categorie.value;
+
+    let resultat = filtrer_chercher_plante(
+        plantes,
+        nom_cherche,
+        categorie_selected
+    );
+
+    affiches_plantes(resultat);
+}
