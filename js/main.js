@@ -1,4 +1,4 @@
-import { initialiser, ajouter_plante, plantes, liste_plantes, supprimerPlante, demarrerModification, btn_submit, modifier_plante, id_plante_en_cours } from "./ui.js";
+import { initialiser, ajouter_plante, plantes, liste_plantes, supprimerPlante, demarrerModification, btn_submit, modifier_plante, id_plante_en_cours, afficher_meteo } from "./ui.js";
 import { verifier_champs, verifierNom, formulaire } from "./validation.js";
 
 // afficher toutes les cartes au recharge de la page
@@ -47,4 +47,17 @@ liste_plantes.addEventListener('click', (e) => {
 let btn_annuler=document.getElementById("Annuler_formulaire");
 btn_annuler.addEventListener('click',()=>{
     btn_submit.textContent="Enregistrer";
+});
+
+
+//Afficher meteo 
+let input_ville=document.getElementById("ville-meteo");
+let meteo_form=document.getElementById("meteo-form");
+meteo_form.addEventListener('submit',(e)=>{
+    e.preventDefault()
+    let nom_ville=String(input_ville.value.trim().toLowerCase());
+    if(!nom_ville){
+        return
+    }
+    afficher_meteo(nom_ville)
 })
