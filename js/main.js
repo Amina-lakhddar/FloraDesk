@@ -1,4 +1,4 @@
-import { initialiser, ajouter_plante, plantes, liste_plantes, supprimerPlante, demarrerModification, btn_submit, modifier_plante, id_plante_en_cours, afficher_meteo, chercher_nom, affiches_plantes } from "./ui.js";
+import { initialiser, ajouter_plante, plantes, liste_plantes, supprimerPlante, demarrerModification, btn_submit, modifier_plante, id_plante_en_cours, afficher_meteo,appliquerFiltres} from "./ui.js";
 import { verifier_champs, formulaire } from "./validation.js";
 
 // afficher toutes les cartes au recharge de la page
@@ -62,13 +62,20 @@ meteo_form.addEventListener('submit',(e)=>{
     afficher_meteo(nom_ville)
 })
 
+
+// affiche la plante cherchée
 let recherche_plante=document.getElementById("recherche-plante");
-recherche_plante.addEventListener('input',(e)=>{
-    let nom_cherche=e.target.value;
-    if(nom_cherche===""){
-        affiches_plantes(plantes)
-    }else{
-        let resultat=chercher_nom(plantes,nom_cherche);
-        affiches_plantes(resultat)
-    }
-})
+recherche_plante.addEventListener("input", () => {
+    appliquerFiltres();
+});
+
+
+//Afficher les plantes avec categorie
+let filtre_categorie=document.getElementById("filtre-categorie");
+filtre_categorie.addEventListener("change", () => {
+    appliquerFiltres();
+});
+
+
+
+
