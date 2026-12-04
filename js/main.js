@@ -1,4 +1,4 @@
-import { initialiser, ajouter_plante, plantes, liste_plantes, supprimerPlante, demarrerModification, btn_submit, modifier_plante, id_plante_en_cours, afficher_meteo,appliquerFiltres} from "./ui.js";
+import { initialiser, ajouter_plante, plantes, liste_plantes, supprimerPlante, demarrerModification, btn_submit, modifier_plante, id_plante_en_cours, afficher_meteo,appliquerFiltres, trier_nom_croissant, affiches_plantes, trier_nom_decroissant, trier_prix_croissant, trier_prix_decroissant, trier_quantite_croissant} from "./ui.js";
 import { verifier_champs, formulaire } from "./validation.js";
 
 // afficher toutes les cartes au recharge de la page
@@ -75,6 +75,16 @@ let filtre_categorie=document.getElementById("filtre-categorie");
 filtre_categorie.addEventListener("change", () => {
     appliquerFiltres();
 });
+
+
+// trier les plantes
+let tri_plantes=document.getElementById("tri-plantes");
+tri_plantes.addEventListener('change',()=>{
+    appliquerFiltres();
+})
+
+// let arr=[{name:"zzz"},{name:"bbbb"},{name:"ddd"}]
+// console.log(trier_nom_croissant(arr))
 
 
 
