@@ -1,11 +1,16 @@
 import { charger_plantes, charger_meteo_ville } from "./data.js";
 import { calculerKpis } from "./kpis.js";
-import { formulaire, nom, nomScientific, categorie, exposition, arrosage, quantite, prix, image, verifier_champs } from "./validation.js";
+import { formulaire, nom, nomScientific, categorie, exposition, arrosage, quantite, prix, image } from "./validation.js";
+import { sauvegarder_inventaire, Reccuperer_inventaire, reccuperer_ville} from "./storage.js";
 
-
-export let id_plante_en_cours = null;
+// nom_ville = reccuperer_ville();
+export var id_plante_en_cours = null;
 // Réccupérer toutes les plantes
-export let plantes = await charger_plantes();
+export let plantes = Reccuperer_inventaire();
+if (plantes.length === 0) {
+    plantes = await charger_plantes();
+    sauvegarder_inventaire(plantes);
+}
 // Affichage des plantes 
 export const liste_plantes = document.querySelector("#liste-plantes");
 
@@ -65,7 +70,7 @@ export async function affiches_plantes(plantes) {
     }
 };
 
-
+export let nom_ville=reccuperer_ville();
 // Initialiser la page 
 export async function initialiser() {
     liste_plantes.innerHTML = `
@@ -78,6 +83,7 @@ export async function initialiser() {
     try {
         affiches_plantes(plantes);
         afficherKpis(plantes);
+        afficher_meteo(nom_ville);
     }
     catch (e) {
         liste_plantes.innerHTML = `
@@ -100,7 +106,7 @@ let message_form = document.getElementById("form-message");
 export async function ajouter_plante() {
 
     let plante = {
-        id: Date.now(),
+        id: `${Date.now()}`,
         name: nom.value,
         scientificName: nomScientific.value,
         category: categorie.value,
@@ -111,6 +117,7 @@ export async function ajouter_plante() {
         image: image.value
     }
     plantes = [...plantes, plante];
+    sauvegarder_inventaire(plantes)
     id_plante_en_cours = null;
     formulaire.reset();
     affiches_plantes(plantes);
@@ -135,17 +142,24 @@ export function afficherKpis() {
 //Supprimer une plante
 export function supprimerPlante(id) {
     let plante_supprimee = plantes.find(plante => plante.id === id);
-    // console.log(plante_supprimee)
+    console.log(plante_supprimee)
     let confirmation = confirm(`Supprimer « ${plante_supprimee.name} » ?`);
 
     if (confirmation) {
         plantes = plantes.filter(plante => plante.id !== id);
+        sauvegarder_inventaire(plantes)
         // console.log(plantes);
-        initialiser();
+        affiches_plantes(plantes);
+        afficherKpis(plantes);
         alert("Plante supprimée avec succées.")
     }
 };
 
+//annuler la modification
+export function annuler_modification(){
+    btn_submit.textContent = "Enregistrer";
+    id_plante_en_cours = null;
+};
 
 export let btn_submit = document.getElementById("submit-plante");
 // Fonction pour modifier une plante 
@@ -187,6 +201,7 @@ export function modifier_plante() {
     plantes = plantes.map((plante) => {
         return plante.id === id_plante_en_cours ? { ...plante, ...nouvelle_plante } : plante
     });
+    sauvegarder_inventaire(plantes)
     formulaire.reset();
     affiches_plantes(plantes);
     afficherKpis(plantes);
@@ -198,26 +213,32 @@ export function modifier_plante() {
 
 
 // afficher les statistique de la meteo
+// let nom_ville = reccuperer_ville();
+
+
 let meteo_temperature = document.getElementById("meteo-temperature");
 let meteo_vent = document.getElementById("meteo-vent");
 let meteo_pluie = document.getElementById("meteo-pluie");
-let meteo_conseil=document.getElementById("meteo-conseil");
+let meteo_conseil = document.getElementById("meteo-conseil");
+let ville_meteo= document.getElementById("meteo-ville");
 export async function afficher_meteo(ville) {
     try {
         let meteo = await charger_meteo_ville(ville);
+        ville_meteo.textContent=`${ville}`
         meteo_temperature.textContent = `${meteo.current.temperature_2m} °C`;
 
         meteo_vent.textContent = `${meteo.current.wind_speed_10m} km/h`;
 
-        meteo_pluie.textContent=`${meteo.current.precipitation}`;
-        let conseil_entre=conseil(meteo);
-        meteo_conseil.textContent=conseil_entre
-    }catch(e){
+        meteo_pluie.textContent = `${meteo.current.precipitation}`;
+        let conseil_entre = conseil(meteo);
+        meteo_conseil.textContent = conseil_entre;
+      
+    } catch (e) {
         meteo_conseil.textContent = "Une erreur est survenue lors du chargement de la météo.";
     }
 };
 
-function conseil(meteo){
+function conseil(meteo) {
     let temperature = meteo.current.temperature_2m;
     let vent = meteo.current.wind_speed_10m;
     let pluie = meteo.current.precipitation;
@@ -264,7 +285,7 @@ export function filter_categorie(liste, categorie) {
 }
 
 // Combiner recherche et filtrage
-export function filtrer_chercher_plante(liste, nom, categorie,ordre) {
+export function filtrer_chercher_plante(liste, nom, categorie, ordre) {
     let resultat = [...liste];
 
     if (nom !== "") {
@@ -274,12 +295,11 @@ export function filtrer_chercher_plante(liste, nom, categorie,ordre) {
     if (categorie !== "toutes") {
         resultat = filter_categorie(resultat, categorie);
     }
-    
-    if(ordre!==""){
-        console.log("ordre")
-        resultat=trier_plante(resultat,ordre)
-    }
 
+    if (ordre !== "") {
+        console.log("ordre")
+        resultat = trier_plante(resultat, ordre)
+    }
     return resultat;
 }
 
@@ -287,7 +307,7 @@ export function filtrer_chercher_plante(liste, nom, categorie,ordre) {
 export function appliquerFiltres() {
     let nom_cherche = recherche_plante.value.trim();
     let categorie_selected = filtre_categorie.value;
-    let tri_selected=tri_plantes.value;
+    let tri_selected = tri_plantes.value;
 
     let resultat = filtrer_chercher_plante(
         plantes,
@@ -301,67 +321,67 @@ export function appliquerFiltres() {
 };
 
 // trier par nom (A-Z)
-export function trier_nom_croissant(liste){
-    return liste.sort((a,b)=>
+export function trier_nom_croissant(liste) {
+    return liste.sort((a, b) =>
         a.name.localeCompare(b.name)
     )
 };
 
 // trier par nom (Z-A)
-export function trier_nom_decroissant(liste){
-    return liste.sort((a,b)=>{
+export function trier_nom_decroissant(liste) {
+    return liste.sort((a, b) => {
         return b.name.localeCompare(a.name)
     })
 };
 
 //trier par prix croissant
-export function trier_prix_croissant(liste){
-    return liste.sort((a,b)=>{
-        return a.price-b.price
+export function trier_prix_croissant(liste) {
+    return liste.sort((a, b) => {
+        return a.price - b.price
     })
 };
 
 //trier par prix decroissant
-export function trier_prix_decroissant(liste){
-    return liste.sort((a,b)=>{
-        return b.price-a.price
+export function trier_prix_decroissant(liste) {
+    return liste.sort((a, b) => {
+        return b.price - a.price
     })
 };
 
 //trie par quantite croissant
-export function trier_quantite_croissant(liste){
-    return liste.sort((a,b)=>{
-        return a.quantity-b.quantity
+export function trier_quantite_croissant(liste) {
+    return liste.sort((a, b) => {
+        return a.quantity - b.quantity
     })
 };
 
 //trier par quantite decroissant
-export function trier_quantite_decroissant(liste){
-    return liste.sort((a,b)=>{
-        return b.quantity-a.quantity
+export function trier_quantite_decroissant(liste) {
+    return liste.sort((a, b) => {
+        return b.quantity - a.quantity
     })
 };
 
 // triage des plantes 
-export function trier_plante(liste,ordre){
-    let resultat=liste
-    if(ordre==="nom-asc"){
-        resultat=trier_nom_croissant(liste)
+export function trier_plante(liste, ordre) {
+    let resultat = liste
+    if (ordre === "nom-asc") {
+        resultat = trier_nom_croissant(liste)
     }
-    if(ordre==="nom-desc"){
-        resultat=trier_nom_decroissant(liste)
+    if (ordre === "nom-desc") {
+        resultat = trier_nom_decroissant(liste)
     }
-    if(ordre==="prix-asc"){
-        resultat=trier_prix_croissant(liste)
+    if (ordre === "prix-asc") {
+        resultat = trier_prix_croissant(liste)
     }
-    if(ordre==="prix-desc"){
-        resultat=trier_prix_decroissant(liste)
+    if (ordre === "prix-desc") {
+        resultat = trier_prix_decroissant(liste)
     };
-    if(ordre==="quantite-asc"){
-        resultat=trier_quantite_croissant(liste)
+    if (ordre === "quantite-asc") {
+        resultat = trier_quantite_croissant(liste)
     };
-    if(ordre==="quantite-desc"){
-        resultat=trier_quantite_croissant(liste)
+    if (ordre === "quantite-desc") {
+        resultat = trier_quantite_decroissant(liste)
     }
     return resultat;
 }
