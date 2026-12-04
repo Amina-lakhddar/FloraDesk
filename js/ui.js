@@ -246,6 +246,7 @@ function conseil(meteo){
 // Récupérer les éléments HTML
 let recherche_plante = document.getElementById("recherche-plante");
 let filtre_categorie = document.getElementById("filtre-categorie");
+let tri_plantes = document.getElementById("tri-plantes");
 
 // Rechercher par nom commun ou scientifique
 export function chercher_nom(liste, nom) {
@@ -263,8 +264,8 @@ export function filter_categorie(liste, categorie) {
 }
 
 // Combiner recherche et filtrage
-export function filtrer_chercher_plante(liste, nom, categorie) {
-    let resultat = liste;
+export function filtrer_chercher_plante(liste, nom, categorie,ordre) {
+    let resultat = [...liste];
 
     if (nom !== "") {
         resultat = chercher_nom(resultat, nom);
@@ -272,6 +273,11 @@ export function filtrer_chercher_plante(liste, nom, categorie) {
 
     if (categorie !== "toutes") {
         resultat = filter_categorie(resultat, categorie);
+    }
+    
+    if(ordre!==""){
+        console.log("ordre")
+        resultat=trier_plante(resultat,ordre)
     }
 
     return resultat;
@@ -281,12 +287,81 @@ export function filtrer_chercher_plante(liste, nom, categorie) {
 export function appliquerFiltres() {
     let nom_cherche = recherche_plante.value.trim();
     let categorie_selected = filtre_categorie.value;
+    let tri_selected=tri_plantes.value;
 
     let resultat = filtrer_chercher_plante(
         plantes,
         nom_cherche,
-        categorie_selected
+        categorie_selected,
+        tri_selected
+
     );
 
     affiches_plantes(resultat);
+};
+
+// trier par nom (A-Z)
+export function trier_nom_croissant(liste){
+    return liste.sort((a,b)=>
+        a.name.localeCompare(b.name)
+    )
+};
+
+// trier par nom (Z-A)
+export function trier_nom_decroissant(liste){
+    return liste.sort((a,b)=>{
+        return b.name.localeCompare(a.name)
+    })
+};
+
+//trier par prix croissant
+export function trier_prix_croissant(liste){
+    return liste.sort((a,b)=>{
+        return a.price-b.price
+    })
+};
+
+//trier par prix decroissant
+export function trier_prix_decroissant(liste){
+    return liste.sort((a,b)=>{
+        return b.price-a.price
+    })
+};
+
+//trie par quantite croissant
+export function trier_quantite_croissant(liste){
+    return liste.sort((a,b)=>{
+        return a.quantity-b.quantity
+    })
+};
+
+//trier par quantite decroissant
+export function trier_quantite_decroissant(liste){
+    return liste.sort((a,b)=>{
+        return b.quantity-a.quantity
+    })
+};
+
+// triage des plantes 
+export function trier_plante(liste,ordre){
+    let resultat=liste
+    if(ordre==="nom-asc"){
+        resultat=trier_nom_croissant(liste)
+    }
+    if(ordre==="nom-desc"){
+        resultat=trier_nom_decroissant(liste)
+    }
+    if(ordre==="prix-asc"){
+        resultat=trier_prix_croissant(liste)
+    }
+    if(ordre==="prix-desc"){
+        resultat=trier_prix_decroissant(liste)
+    };
+    if(ordre==="quantite-asc"){
+        resultat=trier_quantite_croissant(liste)
+    };
+    if(ordre==="quantite-desc"){
+        resultat=trier_quantite_croissant(liste)
+    }
+    return resultat;
 }
