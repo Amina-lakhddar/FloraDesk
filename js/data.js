@@ -1,6 +1,6 @@
 //Charger toutes les plantes :
 export async function charger_plantes() {
-    let res = await fetch('../plants.json');
+    let res = await fetch('./plants.json');
     if (!res.ok) {
         throw new Error("erreur lors de réccupératios des données")
     }
@@ -20,7 +20,7 @@ export async function charger_geo_ville(ville) {
         let data=await res.json();
         return data.results[0];
     }catch(e){
-        console.log(e)
+        console.log(error)
     }
 
 };
@@ -64,4 +64,4 @@ export async function charger_meteo_ville(ville){
 // let meteo=await charger_meteo_ville("Safi")
 // console.log(meteo.current.time);
 // console.log(await charger_meteo_ville("Casablanca"));
-// console.log(await charger_meteo_ville("Paris"))
+// console.log(await charger_meteo_ville("Paris"));
