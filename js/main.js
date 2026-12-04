@@ -1,4 +1,5 @@
-import { initialiser, ajouter_plante, plantes, liste_plantes, supprimerPlante, demarrerModification, btn_submit, modifier_plante, id_plante_en_cours, afficher_meteo,appliquerFiltres, trier_nom_croissant, affiches_plantes, trier_nom_decroissant, trier_prix_croissant, trier_prix_decroissant, trier_quantite_croissant} from "./ui.js";
+import { sauvegarder_ville } from "./storage.js";
+import { initialiser, ajouter_plante, plantes, liste_plantes, supprimerPlante, demarrerModification,  modifier_plante, id_plante_en_cours, afficher_meteo, appliquerFiltres, annuler_modification} from "./ui.js";
 import { verifier_champs, formulaire } from "./validation.js";
 
 // afficher toutes les cartes au recharge de la page
@@ -37,49 +38,55 @@ liste_plantes.addEventListener('click', (e) => {
 
     if (btn_supprimer) {
         let id_supprimer = btn_supprimer.dataset.id;
+        // console.log(id_supprimer)
+        // console.log(plantes[plantes.length-1])
 
-        let id = plantes.find(plante => plante.id === id_supprimer).id;
+
+        let obj = plantes.find(plante => plante.id === id_supprimer);
+        let id = obj.id;
         supprimerPlante(id);
     }
 });
 
 //annuler la modification
-let btn_annuler=document.getElementById("Annuler_formulaire");
-btn_annuler.addEventListener('click',()=>{
-    btn_submit.textContent="Enregistrer";
+let btn_annuler = document.getElementById("Annuler_formulaire");
+btn_annuler.addEventListener('click', () => {
+    annuler_modification()
 });
 
 
 //Afficher meteo 
-let input_ville=document.getElementById("ville-meteo");
-let meteo_form=document.getElementById("meteo-form");
-meteo_form.addEventListener('submit',(e)=>{
+let input_ville = document.getElementById("ville-meteo");
+let meteo_form = document.getElementById("meteo-form");
+meteo_form.addEventListener('submit', (e) => {
     e.preventDefault()
-    let nom_ville=String(input_ville.value.trim().toLowerCase());
-    if(!nom_ville){
+    let nom_ville = input_ville.value.trim().toLowerCase();
+    if (!nom_ville) {
         return
     }
-    afficher_meteo(nom_ville)
+    sauvegarder_ville(nom_ville)
+    afficher_meteo(nom_ville);
 })
 
 
+
 // affiche la plante cherchée
-let recherche_plante=document.getElementById("recherche-plante");
+let recherche_plante = document.getElementById("recherche-plante");
 recherche_plante.addEventListener("input", () => {
     appliquerFiltres();
 });
 
 
 //Afficher les plantes avec categorie
-let filtre_categorie=document.getElementById("filtre-categorie");
+let filtre_categorie = document.getElementById("filtre-categorie");
 filtre_categorie.addEventListener("change", () => {
     appliquerFiltres();
 });
 
 
 // trier les plantes
-let tri_plantes=document.getElementById("tri-plantes");
-tri_plantes.addEventListener('change',()=>{
+let tri_plantes = document.getElementById("tri-plantes");
+tri_plantes.addEventListener('change', () => {
     appliquerFiltres();
 })
 
