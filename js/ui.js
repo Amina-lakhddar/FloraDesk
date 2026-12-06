@@ -1,7 +1,7 @@
 import { charger_plantes, charger_meteo_ville } from "./data.js";
 import { calculerKpis } from "./kpis.js";
 import { formulaire, nom, nomScientific, categorie, exposition, arrosage, quantite, prix, image } from "./validation.js";
-import { sauvegarder_inventaire, Reccuperer_inventaire, reccuperer_ville} from "./storage.js";
+import { sauvegarder_inventaire, Reccuperer_inventaire, reccuperer_ville } from "./storage.js";
 
 // nom_ville = reccuperer_ville();
 export var id_plante_en_cours = null;
@@ -70,7 +70,7 @@ export async function affiches_plantes(plantes) {
     }
 };
 
-export let nom_ville=reccuperer_ville();
+export let nom_ville = reccuperer_ville();
 // Initialiser la page 
 export async function initialiser() {
     liste_plantes.innerHTML = `
@@ -81,7 +81,7 @@ export async function initialiser() {
     `;
 
     try {
-        affiches_plantes(plantes);
+        afficher_plantes_paginees(plantes);
         afficherKpis(plantes);
         afficher_meteo(nom_ville);
     }
@@ -120,7 +120,7 @@ export async function ajouter_plante() {
     sauvegarder_inventaire(plantes)
     id_plante_en_cours = null;
     formulaire.reset();
-    affiches_plantes(plantes);
+    appliquerFiltres();
     afficherKpis(plantes);
     message_form.textContent = "Plante ajoutée avec succès !";
     message_form.classList.add("message_ajout");
@@ -149,14 +149,14 @@ export function supprimerPlante(id) {
         plantes = plantes.filter(plante => plante.id !== id);
         sauvegarder_inventaire(plantes)
         // console.log(plantes);
-        affiches_plantes(plantes);
+        appliquerFiltres();
         afficherKpis(plantes);
         alert("Plante supprimée avec succées.")
     }
 };
 
 //annuler la modification
-export function annuler_modification(){
+export function annuler_modification() {
     btn_submit.textContent = "Enregistrer";
     id_plante_en_cours = null;
 };
@@ -203,7 +203,7 @@ export function modifier_plante() {
     });
     sauvegarder_inventaire(plantes)
     formulaire.reset();
-    affiches_plantes(plantes);
+    appliquerFiltres();
     afficherKpis(plantes);
     message_form.textContent = "Plante modifiée avec succès !";
     message_form.classList.add("message_ajout");
@@ -220,11 +220,11 @@ let meteo_temperature = document.getElementById("meteo-temperature");
 let meteo_vent = document.getElementById("meteo-vent");
 let meteo_pluie = document.getElementById("meteo-pluie");
 let meteo_conseil = document.getElementById("meteo-conseil");
-let ville_meteo= document.getElementById("meteo-ville");
+let ville_meteo = document.getElementById("meteo-ville");
 export async function afficher_meteo(ville) {
     try {
         let meteo = await charger_meteo_ville(ville);
-        ville_meteo.textContent=`${ville}`
+        ville_meteo.textContent = `${ville}`
         meteo_temperature.textContent = `${meteo.current.temperature_2m} °C`;
 
         meteo_vent.textContent = `${meteo.current.wind_speed_10m} km/h`;
@@ -232,7 +232,7 @@ export async function afficher_meteo(ville) {
         meteo_pluie.textContent = `${meteo.current.precipitation}`;
         let conseil_entre = conseil(meteo);
         meteo_conseil.textContent = conseil_entre;
-      
+
     } catch (e) {
         meteo_conseil.textContent = "Une erreur est survenue lors du chargement de la météo.";
     }
@@ -305,19 +305,20 @@ export function filtrer_chercher_plante(liste, nom, categorie, ordre) {
 
 // Appliquer les filtres
 export function appliquerFiltres() {
-    let nom_cherche = recherche_plante.value.trim();
+     let nom_cherche = recherche_plante.value.trim();
     let categorie_selected = filtre_categorie.value;
     let tri_selected = tri_plantes.value;
 
-    let resultat = filtrer_chercher_plante(
+    liste_filtrees = filtrer_chercher_plante(
         plantes,
         nom_cherche,
         categorie_selected,
         tri_selected
-
     );
 
-    affiches_plantes(resultat);
+    page_actuel = 1;
+
+    afficher_plantes_paginees(liste_filtrees);
 };
 
 // trier par nom (A-Z)
@@ -384,4 +385,60 @@ export function trier_plante(liste, ordre) {
         resultat = trier_quantite_decroissant(liste)
     }
     return resultat;
+};
+
+
+// Pagination
+let page_actuel = 1;
+let plantes_par_page = 6;
+let liste_filtrees = plantes;
+
+// Boutons
+export let btn_previous = document.getElementById("previous");
+export let btn_next = document.getElementById("next");
+
+
+function paginer_plantes(liste) {
+    let debut = (page_actuel - 1) * plantes_par_page;
+    let fin = debut + plantes_par_page;
+
+    return liste.slice(debut, fin);
+}
+
+// Afficher les plantes 
+export function afficher_plantes_paginees(liste) {
+
+    let nombre_pages = Math.ceil(liste.length / plantes_par_page);
+
+    if (nombre_pages === 0) {
+        page_actuel = 1;
+    } else if (page_actuel > nombre_pages) {
+        page_actuel = nombre_pages;
+    }
+
+    let resultat = paginer_plantes(liste);
+
+    affiches_plantes(resultat);
+    if(page_actuel === 1){
+        btn_previous.disabled=true;
+    }
+    if(page_actuel >= nombre_pages || nombre_pages === 0){
+        btn_next.disabled = true
+    }
+}
+
+export function page_precedente() {
+    if (page_actuel > 1) {
+        page_actuel--;
+        afficher_plantes_paginees(liste_filtrees);
+    }
+}
+
+export function page_suivante() {
+    let nombre_pages = Math.ceil(liste_filtrees.length / plantes_par_page);
+
+    if (page_actuel < nombre_pages) {
+        page_actuel++;
+        afficher_plantes_paginees(liste_filtrees);
+    }
 }
