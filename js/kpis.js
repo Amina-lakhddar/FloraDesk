@@ -6,12 +6,12 @@ export function calculerKpis(liste) {
 
     //Unités en stock : la somme des quantités.
     let somme_quantite = liste.reduce((somme, elm) => {
-        return somme += elm.quantity;
+        return somme += Number(elm.quantity);
     }, 0)
 
     // Valeur de l'inventaire : la somme de quantité × prix, en DH.
     let valeur_inventaire = liste.reduce((somme, elm) => {
-        return somme += elm.quantity * elm.price
+        return somme += Number(elm.quantity) * Number(elm.price)
     }, 0)
 
     let objet = {
