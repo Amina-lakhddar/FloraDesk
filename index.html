@@ -7,7 +7,7 @@
     <meta name="description" content="FloraDesk - Gestion de l'inventaire d'une pépinière">
     <title>FloraDesk - Inventaire</title>
     <link rel="stylesheet" href="./src/output.css">
-    <link rel="stylesheet" href="./src/input.css">
+    <!-- <link rel="stylesheet" href="./src/input.css"> -->
 </head>
 
 <body class="min-h-screen bg-stone-50 text-slate-800">
@@ -260,25 +260,21 @@
             <!-- PLANTS LIST -->
             <div id="liste-plantes" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Liste des plantes">
 
-                <!-- Les cartes des plantes seront ajoutées ici avec JavaScript. -->
 
             </div>
 
 
-            <!-- EMPTY STATE -->
-            <!-- <div id="empty-state"
-                 class="rounded-2xl border border-dashed border-stone-300 bg-white px-5 py-10 text-center">
+            <div id="pagination" class="flex justify-center gap-4 mt-6">
 
-                <p class="text-lg font-semibold text-slate-800">
-                    Aucune plante à afficher
-                </p>
+                <button id="previous" class="px-4 py-2 bg-green-700 text-white rounded-lg">
+                    Previous
+                </button>
 
-                <p class="mt-1 text-sm text-slate-500">
-                    Les plantes de l'inventaire apparaîtront ici.
-                </p>
+                <button id="next" class="px-4 py-2 bg-green-700 text-white rounded-lg">
+                    Next
+                </button>
 
-            </div> -->
-
+            </div>
         </section>
 
 
