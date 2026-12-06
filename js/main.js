@@ -1,5 +1,6 @@
 import { sauvegarder_ville } from "./storage.js";
-import { initialiser, ajouter_plante, plantes, liste_plantes, supprimerPlante, demarrerModification,  modifier_plante, id_plante_en_cours, afficher_meteo, appliquerFiltres, annuler_modification} from "./ui.js";
+import { initialiser, ajouter_plante, plantes, liste_plantes, supprimerPlante, demarrerModification,  modifier_plante, id_plante_en_cours, afficher_meteo, appliquerFiltres, annuler_modification, btn_previous,btn_next,afficher_plantes_paginees,page_precedente,
+page_suivante} from "./ui.js";
 import { verifier_champs, formulaire } from "./validation.js";
 
 // afficher toutes les cartes au recharge de la page
@@ -91,7 +92,15 @@ tri_plantes.addEventListener('change', () => {
 })
 
 // let arr=[{name:"zzz"},{name:"bbbb"},{name:"ddd"}]
-// console.log(trier_nom_croissant(arr))
+// console.log(trier_nom_croissant(arr));
+
+
+// bouttons paginnation :
+
+btn_previous.addEventListener("click", page_precedente);
+
+btn_next.addEventListener("click", page_suivante);
+
 
 
 
