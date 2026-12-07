@@ -82,4 +82,4 @@ Site officiel : https://open-meteo.com/
 
 **Amina Lakhddar**
 
-Projet réalisé dans le cadre de ma formation à **YouCode UM6P**.
+Projet réalisé dans le cadre de ma formation à **YouCode UM6P**. 
